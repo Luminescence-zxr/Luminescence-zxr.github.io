@@ -35,6 +35,7 @@ content:
     path: content/kb/analog-digital
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -46,6 +47,7 @@ content:
     path: content/kb/power
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -57,6 +59,7 @@ content:
     path: content/kb/embedded
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -68,6 +71,7 @@ content:
     path: content/kb/hardware
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -79,6 +83,7 @@ content:
     path: content/kb/pcb
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -90,6 +95,7 @@ content:
     path: content/diy
     fields:
       - { name: title, label: 项目标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
@@ -101,6 +107,7 @@ content:
     path: content/interview
     fields:
       - { name: title, label: 面经标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }

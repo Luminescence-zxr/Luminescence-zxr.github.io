@@ -45,11 +45,12 @@ function renderMarkdownSafe(rawMd) {
   // 4. Parse Markdown to HTML
   let html = marked.parse(text, { gfm: true, breaks: false })
 
-  // 5. Add stable IDs to h2/h3 for TOC
+  // 5. Add stable IDs to h1/h2/h3/h4 for TOC
   let hCount = 0
-  html = html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
+  html = html.replace(/<(h[1-4])(\s[^>]*)?>([\s\S]*?)<\/\1>/gi, (_, tag, attrs = '', inner) => {
     hCount++
-    return `<${tag} id="sec-${hCount}">${inner}</${tag}>`
+    if (/id=/.test(attrs)) return `<${tag}${attrs}>${inner}</${tag}>`
+    return `<${tag}${attrs} id="sec-${hCount}">${inner}</${tag}>`
   })
 
   // 6. Enhance <pre><code> blocks with copy button header
@@ -115,6 +116,10 @@ function loadBlogData() {
       ? (data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date).slice(0, 10))
       : new Date().toISOString().slice(0, 10)
 
+    const customOrder = data.order !== undefined && data.order !== null && data.order !== '' && !Number.isNaN(Number(data.order))
+      ? Number(data.order)
+      : null
+
     docs.push({
       id,
       slug: rel.replace(/\.md$/, ''),
@@ -126,11 +131,20 @@ function loadBlogData() {
       groupLabel: meta.groupLabel,
       category: meta.category,
       order: meta.order,
+      customOrder,
       html: renderMarkdownSafe(content),
     })
   }
 
-  docs.sort((a, b) => b.date.localeCompare(a.date))
+  // Sort: 1) customOrder ascending (if specified), 2) date descending, 3) title natural ascending (matches Pages CMS)
+  docs.sort((a, b) => {
+    const aHas = a.customOrder !== null
+    const bHas = b.customOrder !== null
+    if (aHas && bHas && a.customOrder !== b.customOrder) return a.customOrder - b.customOrder
+    if (aHas !== bHas) return aHas ? -1 : 1
+    if (a.date !== b.date) return b.date.localeCompare(a.date)
+    return a.title.localeCompare(b.title, 'zh-CN', { numeric: true })
+  })
   return { siteConfig, profile, docs, sectionMeta: SECTION_META }
 }
 
