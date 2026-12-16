@@ -13,8 +13,8 @@
   --border: rgba(148, 163, 184, 0.18);
   --code-bg: #070d19;
   --nav-h: 62px;
-  --sidebar-w: 272px;
-  --toc-w: 224px;
+  --sidebar-w: 336px;
+  --toc-w: 240px;
   --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
   --blur: blur(16px);
 }
@@ -695,7 +695,7 @@ html[data-theme="light"] .hm-cell { background: rgba(15, 23, 42, 0.06); border-c
 }
 
 /* Docs View */
-#docs-view { display: none; max-width: 1440px; margin: 0 auto; }
+#docs-view { display: none; max-width: 1580px; margin: 0 auto; }
 .docs-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
@@ -738,18 +738,19 @@ aside.sidebar {
 .tree-folder .chevron { font-size: 0.75rem; color: var(--text-muted); transition: transform 0.2s; }
 .tree-group.collapsed .chevron { transform: rotate(-90deg); }
 .tree-group.collapsed .tree-items { display: none; }
-.tree-items { margin-top: 4px; padding-left: 14px; border-left: 1px dashed var(--border); margin-left: 14px; }
+.tree-items { margin-top: 4px; padding-left: 10px; border-left: 1px dashed var(--border); margin-left: 10px; }
 .tree-item {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 7px 12px;
+  padding: 7px 10px;
   margin: 2px 0;
   border: none;
   border-radius: 8px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.87rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
   cursor: pointer;
 }
 .tree-item:hover { color: var(--text-primary); background: var(--bg-elevated); }
@@ -868,7 +869,8 @@ aside.toc { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-
 .toc-list { list-style: none; border-left: 2px solid var(--border); }
 .toc-list a { display: block; padding: 5px 12px; font-size: 0.83rem; color: var(--text-secondary); text-decoration: none; border-left: 2px solid transparent; margin-left: -2px; }
 .toc-list a:hover { color: var(--accent); border-left-color: var(--accent); }
-.toc-list a.sub { padding-left: 22px; font-size: 0.8rem; }
+.toc-list a.sub { padding-left: 20px; font-size: 0.8rem; }
+.toc-list a.sub-2 { padding-left: 30px; font-size: 0.77rem; opacity: 0.88; }
 
 /* Comments + Twikoo Auto Floor Numbering */
 .comments-section {
@@ -1111,7 +1113,7 @@ aside.toc { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-
   .hero { grid-template-columns: 1fr; padding: 24px; }
   .post-feed, .resume-grid { grid-template-columns: 1fr; }
   .docs-layout { grid-template-columns: 1fr; }
-  aside.sidebar { position: fixed; left: -290px; width: 272px; z-index: 140; transition: left 0.25s ease; box-shadow: var(--shadow); }
+  aside.sidebar { position: fixed; left: -340px; width: 316px; z-index: 140; transition: left 0.25s ease; box-shadow: var(--shadow); }
   aside.sidebar.mobile-open { left: 0; }
   article.doc-main { padding: 18px 14px 60px; }
   .article-card, .comments-section { padding: 22px 18px; }

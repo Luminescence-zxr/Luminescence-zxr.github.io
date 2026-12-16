@@ -548,10 +548,16 @@ function openDoc(docId) {
     })
   }
 
-  const headings = bodyEl.querySelectorAll('h2, h3')
-  document.getElementById('toc-list').innerHTML = Array.from(headings)
-    .map(h => `<li><a href="#${h.id}" class="${h.tagName === 'H3' ? 'sub' : ''}">${h.textContent}</a></li>`)
-    .join('')
+  const headings = Array.from(bodyEl.querySelectorAll('h1, h2, h3, h4'))
+  const minLevel = headings.length ? Math.min(...headings.map(h => parseInt(h.tagName.slice(1), 10))) : 2
+  document.getElementById('toc-list').innerHTML = headings.length
+    ? headings.map((h, idx) => {
+        if (!h.id) h.id = `sec-auto-${idx + 1}`
+        const depth = parseInt(h.tagName.slice(1), 10) - minLevel
+        const cls = depth === 0 ? '' : depth === 1 ? 'sub' : 'sub-2'
+        return `<li><a href="#${h.id}" class="${cls}">${escapeHtml(h.textContent.trim())}</a></li>`
+      }).join('')
+    : '<li style="padding:6px 12px;font-size:0.8rem;color:var(--text-muted);">本文暂无子标题</li>'
 
   mountComments(docId)
   window.scrollTo({ top: 0, behavior: 'smooth' })
