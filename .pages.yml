@@ -1,0 +1,107 @@
+# Pages CMS 网页端写稿与管理后台配置（纯浏览器操作，零本地依赖）
+media:
+  input: public/images
+  output: /images
+
+content:
+  - name: site-config
+    label: ⚙️ 站点与评论配置
+    type: file
+    path: content/site.config.json
+    fields:
+      - { name: brandName, label: 左上角品牌名, type: string }
+      - { name: siteTitle, label: 首页大标题, type: string }
+      - { name: typewriterText, label: 打字机欢迎语, type: string }
+      - { name: defaultCity, label: 默认天气城市, type: string }
+      - { name: twikooEnvId, label: Twikoo 云端评论地址（Vercel 域名）, type: string }
+
+  - name: profile
+    label: 👤 个人资料与简历
+    type: file
+    path: content/profile.json
+    fields:
+      - { name: name, label: 博主名称, type: string }
+      - { name: avatar, label: 头像链接（支持上传到 /images 或填 GitHub 头像链接）, type: string }
+      - { name: bio, label: 个人简介, type: string }
+      - { name: contact, label: 联系方式 / 主页, type: string }
+      - { name: edu, label: 教育背景, type: text }
+      - { name: skills, label: 专业技能, type: text }
+      - { name: projects, label: 代表项目与科研经历, type: text }
+      - { name: awards, label: 荣誉奖项 / 开源与论文, type: text }
+
+  - name: analog-digital
+    label: 📐 知识库 - 基础数模电
+    type: collection
+    path: content/kb/analog-digital
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容（支持 Markdown / 公式 / 代码）, type: rich-text }
+
+  - name: power
+    label: ⚡ 知识库 - 电源
+    type: collection
+    path: content/kb/power
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: embedded
+    label: 🔌 知识库 - 嵌入式
+    type: collection
+    path: content/kb/embedded
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: hardware
+    label: 🧩 知识库 - 硬件设计
+    type: collection
+    path: content/kb/hardware
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: pcb
+    label: 🟢 知识库 - PCB设计
+    type: collection
+    path: content/kb/pcb
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: diy
+    label: 🛠️ DIY项目
+    type: collection
+    path: content/diy
+    fields:
+      - { name: title, label: 项目标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 项目复盘正文, type: rich-text }
+
+  - name: interview
+    label: 💼 求职面经
+    type: collection
+    path: content/interview
+    fields:
+      - { name: title, label: 面经标题, type: string, required: true }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 面试问题与总结, type: rich-text }
