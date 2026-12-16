@@ -7,13 +7,21 @@ import { marked } from 'marked'
 const CONTENT_DIR = path.resolve(__dirname, 'content')
 
 const SECTION_META = {
-  'kb/analog-digital': { nav: 'kb', group: 'analog-digital', groupLabel: '📐 基础数模电', category: '知识库 / 📐 基础数模电', order: 1 },
-  'kb/power': { nav: 'kb', group: 'power', groupLabel: '⚡ 电源', category: '知识库 / ⚡ 电源', order: 2 },
-  'kb/embedded': { nav: 'kb', group: 'embedded', groupLabel: '🔌 嵌入式', category: '知识库 / 🔌 嵌入式', order: 3 },
-  'kb/hardware': { nav: 'kb', group: 'hardware', groupLabel: '🧩 硬件设计', category: '知识库 / 🧩 硬件设计', order: 4 },
-  'kb/pcb': { nav: 'kb', group: 'pcb', groupLabel: '🟢 PCB设计', category: '知识库 / 🟢 PCB设计', order: 5 },
-  'diy': { nav: 'diy', group: 'diy', groupLabel: '🛠️ DIY项目', category: '🛠️ DIY项目', order: 6 },
-  'interview': { nav: 'interview', group: 'interview', groupLabel: '💼 求职面经', category: '💼 求职面经', order: 7 },
+  'kb/circuits-signals': { nav: 'kb', group: 'circuits-signals', groupLabel: '📐 电路与信号基础', category: '知识库 / 📐 电路与信号基础', order: 1 },
+  'kb/analog-devices': { nav: 'kb', group: 'analog-devices', groupLabel: '🔬 电子器件与模拟电路', category: '知识库 / 🔬 电子器件与模拟电路', order: 2 },
+  'kb/digital-circuits': { nav: 'kb', group: 'digital-circuits', groupLabel: '🔢 数字电路', category: '知识库 / 🔢 数字电路', order: 3 },
+  'kb/power-conversion': { nav: 'kb', group: 'power-conversion', groupLabel: '⚡ 电源与能量转换', category: '知识库 / ⚡ 电源与能量转换', order: 4 },
+  'kb/embedded-systems': { nav: 'kb', group: 'embedded-systems', groupLabel: '🔌 计算机与嵌入式系统', category: '知识库 / 🔌 计算机与嵌入式系统', order: 5 },
+  'kb/fpga-design': { nav: 'kb', group: 'fpga-design', groupLabel: '🧩 FPGA基础与设计', category: '知识库 / 🧩 FPGA基础与设计', order: 6 },
+  'kb/pcb-testing': { nav: 'kb', group: 'pcb-testing', groupLabel: '🟢 硬件PCB设计与测试', category: '知识库 / 🟢 硬件PCB设计与测试', order: 7 },
+  // 兼容旧示例目录（若旧文章未删除仍可归类到对应新板块）
+  'kb/analog-digital': { nav: 'kb', group: 'analog-devices', groupLabel: '🔬 电子器件与模拟电路', category: '知识库 / 🔬 电子器件与模拟电路', order: 2 },
+  'kb/power': { nav: 'kb', group: 'power-conversion', groupLabel: '⚡ 电源与能量转换', category: '知识库 / ⚡ 电源与能量转换', order: 4 },
+  'kb/embedded': { nav: 'kb', group: 'embedded-systems', groupLabel: '🔌 计算机与嵌入式系统', category: '知识库 / 🔌 计算机与嵌入式系统', order: 5 },
+  'kb/hardware': { nav: 'kb', group: 'analog-devices', groupLabel: '🔬 电子器件与模拟电路', category: '知识库 / 🔬 电子器件与模拟电路', order: 2 },
+  'kb/pcb': { nav: 'kb', group: 'pcb-testing', groupLabel: '🟢 硬件PCB设计与测试', category: '知识库 / 🟢 硬件PCB设计与测试', order: 7 },
+  'diy': { nav: 'diy', group: 'diy', groupLabel: '🛠️ DIY项目', category: '🛠️ DIY项目', order: 8 },
+  'interview': { nav: 'interview', group: 'interview', groupLabel: '💼 求职面经', category: '💼 求职面经', order: 9 },
 }
 
 function renderMarkdownSafe(rawMd) {
