@@ -13,7 +13,7 @@ content:
       - { name: siteTitle, label: 首页大标题, type: string }
       - { name: typewriterText, label: 打字机欢迎语, type: string }
       - { name: defaultCity, label: 默认天气城市, type: string }
-      - { name: twikooEnvId, label: Twikoo 云端评论地址（Vercel 域名）, type: string }
+      - { name: twikooEnvId, label: Twikoo 云端评论地址, type: string }
 
   - name: profile
     label: 👤 个人资料与简历
@@ -29,10 +29,10 @@ content:
       - { name: projects, label: 代表项目与科研经历, type: text }
       - { name: awards, label: 荣誉奖项 / 开源与论文, type: text }
 
-  - name: analog-digital
-    label: 📐 知识库 - 基础数模电
+  - name: circuits-signals
+    label: 📐 知识库 - 电路与信号基础
     type: collection
-    path: content/kb/analog-digital
+    path: content/kb/circuits-signals
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
       - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
@@ -41,10 +41,10 @@ content:
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
       - { name: body, label: 正文内容（支持 Markdown / 公式 / 代码）, type: rich-text }
 
-  - name: power
-    label: ⚡ 知识库 - 电源
+  - name: analog-devices
+    label: 🔬 知识库 - 电子器件与模拟电路
     type: collection
-    path: content/kb/power
+    path: content/kb/analog-devices
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
       - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
@@ -53,10 +53,10 @@ content:
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
       - { name: body, label: 正文内容, type: rich-text }
 
-  - name: embedded
-    label: 🔌 知识库 - 嵌入式
+  - name: digital-circuits
+    label: 🔢 知识库 - 数字电路
     type: collection
-    path: content/kb/embedded
+    path: content/kb/digital-circuits
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
       - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
@@ -65,10 +65,10 @@ content:
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
       - { name: body, label: 正文内容, type: rich-text }
 
-  - name: hardware
-    label: 🧩 知识库 - 硬件设计
+  - name: power-conversion
+    label: ⚡ 知识库 - 电源与能量转换
     type: collection
-    path: content/kb/hardware
+    path: content/kb/power-conversion
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
       - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
@@ -77,10 +77,34 @@ content:
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
       - { name: body, label: 正文内容, type: rich-text }
 
-  - name: pcb
-    label: 🟢 知识库 - PCB设计
+  - name: embedded-systems
+    label: 🔌 知识库 - 计算机与嵌入式系统
     type: collection
-    path: content/kb/pcb
+    path: content/kb/embedded-systems
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: fpga-design
+    label: 🧩 知识库 - FPGA基础与设计
+    type: collection
+    path: content/kb/fpga-design
+    fields:
+      - { name: title, label: 文章标题, type: string, required: true }
+      - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
+      - { name: date, label: 发布日期, type: date, required: true }
+      - { name: tags, label: 技术栈标签, type: string, list: true }
+      - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
+      - { name: body, label: 正文内容, type: rich-text }
+
+  - name: pcb-testing
+    label: 🟢 知识库 - 硬件PCB设计与测试
+    type: collection
+    path: content/kb/pcb-testing
     fields:
       - { name: title, label: 文章标题, type: string, required: true }
       - { name: order, label: 自定义排序（选填，数字越小越靠前，留空按日期/标题排）, type: number }
