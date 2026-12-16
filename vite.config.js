@@ -20,7 +20,7 @@ const SECTION_META = {
   'kb/embedded': { nav: 'kb', group: 'embedded-systems', groupLabel: '🔌 计算机与嵌入式系统', category: '知识库 / 🔌 计算机与嵌入式系统', order: 5 },
   'kb/hardware': { nav: 'kb', group: 'analog-devices', groupLabel: '🔬 电子器件与模拟电路', category: '知识库 / 🔬 电子器件与模拟电路', order: 2 },
   'kb/pcb': { nav: 'kb', group: 'pcb-testing', groupLabel: '🟢 硬件PCB设计与测试', category: '知识库 / 🟢 硬件PCB设计与测试', order: 7 },
-  'diy': { nav: 'diy', group: 'diy', groupLabel: '🛠️ DIY项目', category: '🛠️ DIY项目', order: 8 },
+  'diy': { nav: 'diy', group: 'diy', groupLabel: '🛠️ 我的项目', category: '🛠️ 我的项目', order: 8 },
   'interview': { nav: 'interview', group: 'interview', groupLabel: '💼 求职面经', category: '💼 求职面经', order: 9 },
 }
 
