@@ -39,7 +39,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容（支持 Markdown / 公式 / 代码）, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: analog-devices
     label: 🔬 知识库 - 电子器件与模拟电路
@@ -51,7 +51,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: digital-circuits
     label: 🔢 知识库 - 数字电路
@@ -63,7 +63,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: power-conversion
     label: ⚡ 知识库 - 电源与能量转换
@@ -75,7 +75,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: embedded-systems
     label: 🔌 知识库 - 计算机与嵌入式系统
@@ -87,7 +87,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: fpga-design
     label: 🧩 知识库 - FPGA基础与设计
@@ -99,7 +99,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: pcb-testing
     label: 🟢 知识库 - 硬件PCB设计与测试
@@ -111,7 +111,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 正文内容, type: rich-text }
+      - { name: body, label: 正文内容（纯 Markdown / Typora 源码模式，不破坏公式）, type: code, options: { language: markdown } }
 
   - name: diy
     label: 🛠️ DIY项目
@@ -123,7 +123,7 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 项目复盘正文, type: rich-text }
+      - { name: body, label: 项目复盘正文（纯 Markdown 源码模式）, type: code, options: { language: markdown } }
 
   - name: interview
     label: 💼 求职面经
@@ -135,4 +135,4 @@ content:
       - { name: date, label: 发布日期, type: date, required: true }
       - { name: tags, label: 技术栈标签, type: string, list: true }
       - { name: draft, label: 存为草稿（不公开显示）, type: boolean, default: false }
-      - { name: body, label: 面试问题与总结, type: rich-text }
+      - { name: body, label: 面试问题与总结（纯 Markdown 源码模式）, type: code, options: { language: markdown } }

@@ -24,30 +24,47 @@ const SECTION_META = {
   'interview': { nav: 'interview', group: 'interview', groupLabel: '💼 求职面经', category: '💼 求职面经', order: 9 },
 }
 
+function cleanMathEscapes(mathStr) {
+  // Restore underscores/carets/braces accidentally escaped by WYSIWYG editors (e.g. V\_s -> V_s)
+  return mathStr
+    .replace(/\\_/g, '_')
+    .replace(/\\\^/g, '^')
+    .replace(/\\\*/g, '*')
+    .replace(/\\\\([a-zA-Z]+)/g, '\\$1')
+}
+
 function renderMarkdownSafe(rawMd) {
   const mathTokens = []
   const codeTokens = []
 
-  // 1. Protect fenced code blocks from math extraction
+  // 1. Protect fenced code blocks and inline code from math/mark processing
   let text = rawMd.replace(/```[\s\S]*?```/g, match => {
     const idx = codeTokens.length
     codeTokens.push(match)
     return `@@CODE_BLOCK_${idx}@@`
   })
+  text = text.replace(/`[^`\n]+`/g, match => {
+    const idx = codeTokens.length
+    codeTokens.push(match)
+    return `@@CODE_BLOCK_${idx}@@`
+  })
 
-  // 2. Protect display math $$...$$ and inline math $...$
+  // 2. Protect display math $$...$$ and inline math $...$ (and auto-clean escaped underscores)
   text = text.replace(/\$\$[\s\S]+?\$\$/g, match => {
     const idx = mathTokens.length
-    mathTokens.push(`<div class="math-block">${match}</div>`)
+    mathTokens.push(`<div class="math-block">${cleanMathEscapes(match)}</div>`)
     return `@@MATH_TOKEN_${idx}@@`
   })
   text = text.replace(/(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)/g, match => {
     const idx = mathTokens.length
-    mathTokens.push(match)
+    mathTokens.push(cleanMathEscapes(match))
     return `@@MATH_TOKEN_${idx}@@`
   })
 
-  // 3. Restore code blocks before marked parsing
+  // 3. Support Typora ==highlight== syntax
+  text = text.replace(/==([^=\n]+)==/g, '<mark>$1</mark>')
+
+  // 4. Restore code blocks before marked parsing
   text = text.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, i) => codeTokens[Number(i)])
 
   // 4. Parse Markdown to HTML
