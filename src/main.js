@@ -77,7 +77,6 @@ app.innerHTML = `
         <div class="home-main-col">
           <div class="hero">
             <div>
-              <div class="hero-badge">⚡ 嵌入式硬件 · 开关电源 · 电子 DIY</div>
               <h1>${siteConfig.siteTitle || 'Luminescence Lab'}</h1>
               <div class="typewriter"><span id="typewriter-text"></span><span class="cursor-blink"></span></div>
               <div>
