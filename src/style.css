@@ -14,7 +14,7 @@
   --code-bg: #070d19;
   --nav-h: 62px;
   --sidebar-w: 336px;
-  --toc-w: 240px;
+  --toc-w: 300px;
   --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
   --blur: blur(16px);
 }
@@ -695,7 +695,7 @@ html[data-theme="light"] .hm-cell { background: rgba(15, 23, 42, 0.06); border-c
 }
 
 /* Docs View */
-#docs-view { display: none; max-width: 1580px; margin: 0 auto; }
+#docs-view { display: none; max-width: 1660px; margin: 0 auto; }
 .docs-layout {
   display: grid;
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
@@ -756,7 +756,7 @@ aside.sidebar {
 .tree-item:hover { color: var(--text-primary); background: var(--bg-elevated); }
 .tree-item.active { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
 
-article.doc-main { padding: 34px 46px 80px; min-width: 0; animation: fadeUp 0.35s ease; }
+article.doc-main { padding: 34px 34px 80px; min-width: 0; animation: fadeUp 0.35s ease; }
 .article-card {
   background: var(--bg-surface);
   backdrop-filter: var(--blur);
