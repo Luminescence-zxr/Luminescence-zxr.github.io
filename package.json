@@ -1,0 +1,18 @@
+{
+  "name": "luminescence-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Luminescence Lab — 嵌入式硬件 / 电源硬件 / 电子 DIY 个人知识库博客",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.6",
+    "vite": "^6.0.7"
+  }
+}

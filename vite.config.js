@@ -1,0 +1,168 @@
+import { defineConfig } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
+import matter from 'gray-matter'
+import { marked } from 'marked'
+
+const CONTENT_DIR = path.resolve(__dirname, 'content')
+
+const SECTION_META = {
+  'kb/analog-digital': { nav: 'kb', group: 'analog-digital', groupLabel: '📐 基础数模电', category: '知识库 / 📐 基础数模电', order: 1 },
+  'kb/power': { nav: 'kb', group: 'power', groupLabel: '⚡ 电源', category: '知识库 / ⚡ 电源', order: 2 },
+  'kb/embedded': { nav: 'kb', group: 'embedded', groupLabel: '🔌 嵌入式', category: '知识库 / 🔌 嵌入式', order: 3 },
+  'kb/hardware': { nav: 'kb', group: 'hardware', groupLabel: '🧩 硬件设计', category: '知识库 / 🧩 硬件设计', order: 4 },
+  'kb/pcb': { nav: 'kb', group: 'pcb', groupLabel: '🟢 PCB设计', category: '知识库 / 🟢 PCB设计', order: 5 },
+  'diy': { nav: 'diy', group: 'diy', groupLabel: '🛠️ DIY项目', category: '🛠️ DIY项目', order: 6 },
+  'interview': { nav: 'interview', group: 'interview', groupLabel: '💼 求职面经', category: '💼 求职面经', order: 7 },
+}
+
+function renderMarkdownSafe(rawMd) {
+  const mathTokens = []
+  const codeTokens = []
+
+  // 1. Protect fenced code blocks from math extraction
+  let text = rawMd.replace(/```[\s\S]*?```/g, match => {
+    const idx = codeTokens.length
+    codeTokens.push(match)
+    return `@@CODE_BLOCK_${idx}@@`
+  })
+
+  // 2. Protect display math $$...$$ and inline math $...$
+  text = text.replace(/\$\$[\s\S]+?\$\$/g, match => {
+    const idx = mathTokens.length
+    mathTokens.push(`<div class="math-block">${match}</div>`)
+    return `@@MATH_TOKEN_${idx}@@`
+  })
+  text = text.replace(/(?<!\$)\$(?!\$)([^$\n]+?)\$(?!\$)/g, match => {
+    const idx = mathTokens.length
+    mathTokens.push(match)
+    return `@@MATH_TOKEN_${idx}@@`
+  })
+
+  // 3. Restore code blocks before marked parsing
+  text = text.replace(/@@CODE_BLOCK_(\d+)@@/g, (_, i) => codeTokens[Number(i)])
+
+  // 4. Parse Markdown to HTML
+  let html = marked.parse(text, { gfm: true, breaks: false })
+
+  // 5. Add stable IDs to h2/h3 for TOC
+  let hCount = 0
+  html = html.replace(/<(h[23])>([\s\S]*?)<\/\1>/g, (_, tag, inner) => {
+    hCount++
+    return `<${tag} id="sec-${hCount}">${inner}</${tag}>`
+  })
+
+  // 6. Enhance <pre><code> blocks with copy button header
+  html = html.replace(/<pre><code(?: class="language-([^"]+)")?>([\s\S]*?)<\/code><\/pre>/g, (_, lang, code) => {
+    const label = lang ? lang.toUpperCase() : 'CODE'
+    return `<div class="code-wrap"><div class="code-head"><span>${label}</span><button class="copy-btn" data-copy="1">复制代码</button></div><pre><code>${code}</code></pre></div>`
+  })
+
+  // 7. Restore math tokens verbatim for KaTeX
+  html = html.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, i) => mathTokens[Number(i)])
+  return html
+}
+
+function collectMarkdownFiles(dir, baseRel = '') {
+  if (!fs.existsSync(dir)) return []
+  const entries = fs.readdirSync(dir, { withFileTypes: true })
+  const results = []
+  for (const entry of entries) {
+    const full = path.join(dir, entry.name)
+    const rel = baseRel ? `${baseRel}/${entry.name}` : entry.name
+    if (entry.isDirectory()) {
+      results.push(...collectMarkdownFiles(full, rel))
+    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      results.push({ full, rel })
+    }
+  }
+  return results
+}
+
+function loadBlogData() {
+  const siteConfigPath = path.join(CONTENT_DIR, 'site.config.json')
+  const profilePath = path.join(CONTENT_DIR, 'profile.json')
+
+  const siteConfig = fs.existsSync(siteConfigPath)
+    ? JSON.parse(fs.readFileSync(siteConfigPath, 'utf-8'))
+    : {}
+  const profile = fs.existsSync(profilePath)
+    ? JSON.parse(fs.readFileSync(profilePath, 'utf-8'))
+    : {}
+
+  const files = collectMarkdownFiles(CONTENT_DIR)
+  const docs = []
+
+  for (const { full, rel } of files) {
+    const raw = fs.readFileSync(full, 'utf-8')
+    const { data, content } = matter(raw)
+
+    // Skip draft articles (supports Pages CMS draft switch)
+    if (data.draft === true) continue
+
+    const parts = rel.split('/')
+    const dirKey = parts[0] === 'kb' && parts.length >= 3 ? `kb/${parts[1]}` : parts[0]
+    const meta = SECTION_META[dirKey] || {
+      nav: 'kb',
+      group: dirKey,
+      groupLabel: dirKey,
+      category: dirKey,
+      order: 99,
+    }
+
+    const id = rel.replace(/\.md$/, '').replace(/[^a-zA-Z0-9_-]/g, '-')
+    const dateVal = data.date
+      ? (data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date).slice(0, 10))
+      : new Date().toISOString().slice(0, 10)
+
+    docs.push({
+      id,
+      slug: rel.replace(/\.md$/, ''),
+      title: data.title || path.basename(rel, '.md'),
+      date: dateVal,
+      tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
+      nav: meta.nav,
+      group: meta.group,
+      groupLabel: meta.groupLabel,
+      category: meta.category,
+      order: meta.order,
+      html: renderMarkdownSafe(content),
+    })
+  }
+
+  docs.sort((a, b) => b.date.localeCompare(a.date))
+  return { siteConfig, profile, docs, sectionMeta: SECTION_META }
+}
+
+function blogContentPlugin() {
+  const virtualId = 'virtual:blog-data'
+  const resolvedId = '\0' + virtualId
+  return {
+    name: 'luminescence-blog-content',
+    resolveId(id) {
+      if (id === virtualId) return resolvedId
+    },
+    load(id) {
+      if (id === resolvedId) {
+        const payload = loadBlogData()
+        return `export default ${JSON.stringify(payload)};`
+      }
+    },
+    handleHotUpdate({ file, server }) {
+      if (file.startsWith(CONTENT_DIR)) {
+        const mod = server.moduleGraph.getModuleById(resolvedId)
+        if (mod) server.moduleGraph.invalidateModule(mod)
+        server.ws.send({ type: 'full-reload' })
+      }
+    },
+  }
+}
+
+export default defineConfig({
+  base: '/',
+  plugins: [blogContentPlugin()],
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+  },
+})
