@@ -20,7 +20,7 @@ app.innerHTML = `
       <nav class="nav-links">
         <button class="nav-link active" data-nav="home">首页</button>
         <button class="nav-link" data-nav="kb">📚 知识库</button>
-        <button class="nav-link" data-nav="diy">🛠️ DIY项目</button>
+        <button class="nav-link" data-nav="diy">🛠️ 我的项目</button>
         <button class="nav-link" data-nav="interview">💼 面经</button>
         <button class="nav-link" data-nav="tools">🧰 硬件工具</button>
       </nav>
@@ -453,7 +453,7 @@ function showProfile() {
 }
 
 function renderSidebarForSection(navSection, activeDocId) {
-  const titles = { kb: '📚 知识库目录', diy: '🛠️ DIY 项目列表', interview: '💼 求职面经汇总' }
+  const titles = { kb: '📚 知识库目录', diy: '🛠️ 我的项目', interview: '💼 求职面经汇总' }
   document.getElementById('sidebar-section-header').textContent = titles[navSection] || '📚 目录'
 
   const sectionDocs = docs.filter(d => d.nav === navSection)
