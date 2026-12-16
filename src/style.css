@@ -839,7 +839,13 @@ article.doc-main { padding: 34px 34px 80px; min-width: 0; animation: fadeUp 0.35
 .doc-body table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 0.9rem; }
 .doc-body th, .doc-body td { padding: 10px 14px; border: 1px solid var(--border); text-align: left; }
 .doc-body th { background: var(--bg-elevated); }
-.doc-body img { max-width: 100%; border-radius: 12px; margin: 12px 0; }
+.doc-body img {
+  max-width: 100%;
+  border-radius: 12px;
+  margin: 12px 0;
+  background: #ffffff;
+  padding: 6px;
+}
 .doc-body mark {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
   color: #fff;
