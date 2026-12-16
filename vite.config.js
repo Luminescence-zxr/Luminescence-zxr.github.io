@@ -84,7 +84,10 @@ function renderMarkdownSafe(rawMd) {
     return `<div class="code-wrap"><div class="code-head"><span>${label}</span><button class="copy-btn" data-copy="1">复制代码</button></div><pre><code>${code}</code></pre></div>`
   })
 
-  // 7. Restore math tokens verbatim for KaTeX
+  // 7. Auto-rewrite Windows/Typora local absolute image paths (e.g. C:\...\typora-user-images\foo.png) -> /images/foo.png
+  html = html.replace(/src=(["'])(?:[A-Za-z]:\\|file:\/\/\/)[^"']*?[\\/]([^\\/"']+\.(?:png|jpe?g|gif|webp|svg))\1/gi, 'src="/images/$2"')
+
+  // 8. Restore math tokens verbatim for KaTeX
   html = html.replace(/@@MATH_TOKEN_(\d+)@@/g, (_, i) => mathTokens[Number(i)])
   return html
 }
