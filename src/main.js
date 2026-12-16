@@ -90,7 +90,6 @@ app.innerHTML = `
             </div>
 
             <div class="profile-card">
-              <button class="profile-edit-btn" id="open-profile-edit-btn" title="本地预览编辑（正式修改建议通过 Pages CMS 后台）">✏️</button>
               <div class="avatar-ring" id="home-avatar-ring" title="点击查看个人简历与详情">
                 <div class="avatar-inner" id="home-avatar-inner"></div>
               </div>
@@ -328,7 +327,6 @@ app.innerHTML = `
           </div>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button class="btn-primary" id="resume-edit-btn">✏️ 编辑资料</button>
           <button class="btn-ghost" id="resume-back-btn">← 返回首页</button>
         </div>
       </div>
@@ -341,31 +339,6 @@ app.innerHTML = `
     </section>
   </main>
 
-  <div class="modal-backdrop" id="profile-modal">
-    <div class="edit-modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <strong style="font-size:1rem;">✏️ 编辑个人资料、头像与简历（本地预览）</strong>
-        <button class="pill-btn" id="close-profile-modal">✕</button>
-      </div>
-      <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;">提示：若需永久全网生效，请在 Pages CMS 网页后台直接编辑「👤 个人资料与简历」。</p>
-      <div class="edit-field"><label>更换头像（上传本地图片或填写链接）</label>
-        <input type="file" id="edit-avatar-file" accept="image/*" style="margin-bottom:6px;" />
-        <input id="edit-avatar-url" placeholder="https://github.com/Luminescence-zxr.png" />
-      </div>
-      <div class="edit-field"><label>博主名称</label><input id="edit-name" /></div>
-      <div class="edit-field"><label>个人简介</label><input id="edit-bio" /></div>
-      <div class="edit-field"><label>联系方式 / 主页</label><input id="edit-contact" /></div>
-      <div class="edit-field"><label>🎓 教育背景</label><textarea id="edit-edu"></textarea></div>
-      <div class="edit-field"><label>⚡ 专业技能</label><textarea id="edit-skills"></textarea></div>
-      <div class="edit-field"><label>🔬 代表项目与科研经历</label><textarea id="edit-projects"></textarea></div>
-      <div class="edit-field"><label>🏆 荣誉奖项 / 开源与论文</label><textarea id="edit-awards"></textarea></div>
-      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
-        <button class="btn-ghost" id="cancel-profile-modal">取消</button>
-        <button class="btn-primary" id="save-profile-modal">保存</button>
-      </div>
-    </div>
-  </div>
-
   <div class="hm-tooltip" id="hm-tooltip"></div>
 `
 
@@ -374,17 +347,12 @@ let currentDocId = docs[0]?.id || ''
 let currentFeedMode = 'recent'
 let heatmapOffset = 0
 let lastHeatmapSpan = 0
-let pendingAvatarData = null
 
 function escapeHtml(str = '') {
   return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]))
 }
 
 function getProfile() {
-  const saved = localStorage.getItem('luminescence_profile_override')
-  if (saved) {
-    try { return { ...defaultProfile, ...JSON.parse(saved) } } catch {}
-  }
   return { ...defaultProfile }
 }
 
@@ -1068,49 +1036,6 @@ document.getElementById('article-like-cta').addEventListener('click', () => togg
 document.getElementById('home-profile-link').addEventListener('click', showProfile)
 document.getElementById('home-avatar-ring').addEventListener('click', showProfile)
 document.getElementById('resume-back-btn').addEventListener('click', showHome)
-
-const openProfileModal = () => {
-  const p = getProfile()
-  pendingAvatarData = null
-  document.getElementById('edit-avatar-file').value = ''
-  document.getElementById('edit-avatar-url').value = p.avatar && !p.avatar.startsWith('data:') ? p.avatar : ''
-  document.getElementById('edit-name').value = p.name || ''
-  document.getElementById('edit-bio').value = p.bio || ''
-  document.getElementById('edit-contact').value = p.contact || ''
-  document.getElementById('edit-edu').value = p.edu || ''
-  document.getElementById('edit-skills').value = p.skills || ''
-  document.getElementById('edit-projects').value = p.projects || ''
-  document.getElementById('edit-awards').value = p.awards || ''
-  document.getElementById('profile-modal').classList.add('open')
-}
-document.getElementById('open-profile-edit-btn').addEventListener('click', openProfileModal)
-document.getElementById('resume-edit-btn').addEventListener('click', openProfileModal)
-document.getElementById('close-profile-modal').addEventListener('click', () => document.getElementById('profile-modal').classList.remove('open'))
-document.getElementById('cancel-profile-modal').addEventListener('click', () => document.getElementById('profile-modal').classList.remove('open'))
-document.getElementById('edit-avatar-file').addEventListener('change', e => {
-  const f = e.target.files[0]
-  if (!f) return
-  const r = new FileReader()
-  r.onload = ev => { pendingAvatarData = ev.target.result }
-  r.readAsDataURL(f)
-})
-document.getElementById('save-profile-modal').addEventListener('click', () => {
-  const prev = getProfile()
-  const urlVal = document.getElementById('edit-avatar-url').value.trim()
-  const next = {
-    name: document.getElementById('edit-name').value.trim() || 'Luminescence',
-    bio: document.getElementById('edit-bio').value.trim(),
-    avatar: pendingAvatarData !== null ? pendingAvatarData : (urlVal || prev.avatar),
-    contact: document.getElementById('edit-contact').value.trim(),
-    edu: document.getElementById('edit-edu').value.trim(),
-    skills: document.getElementById('edit-skills').value.trim(),
-    projects: document.getElementById('edit-projects').value.trim(),
-    awards: document.getElementById('edit-awards').value.trim(),
-  }
-  localStorage.setItem('luminescence_profile_override', JSON.stringify(next))
-  renderProfileUI()
-  document.getElementById('profile-modal').classList.remove('open')
-})
 
 document.getElementById('weather-city-btn').addEventListener('click', () => {
   const cur = localStorage.getItem('lum_city') || siteConfig.defaultCity || '重庆市'
